@@ -29,5 +29,5 @@ import transformers, datasets, accelerate, peft, trl, xgboost, lightgbm, seaborn
 print('smoke OK', transformers.__version__, torch.__version__)" \
  && pip freeze --all | sort > /tmp/after.txt \
  && echo '--- package diff vs base ---' && (diff /tmp/before.txt /tmp/after.txt || true) \
- && rm -f /tmp/before.txt /tmp/after.txt /tmp/constraints.txt /tmp/requirements*.txt \
+ && rm -f /tmp/before.txt /tmp/after.txt /tmp/constraints.txt \
  && fix-permissions /opt/app-root -P

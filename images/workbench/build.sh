@@ -15,4 +15,7 @@ BASE_IMAGE=$(oc get imagestream "$BASE_IS" -n "$NS" \
 echo "Base image: $BASE_IMAGE"
 
 oc apply -k .
-oc start-build custom-workbench -n "$NS" --from-dir=. --build-arg "BASE_IMAGE=$BASE_IMAGE" --follow
+# Binary builds ignore `oc start-build --build-arg`, so the digest is set on the BuildConfig itself.
+oc patch buildconfig custom-workbench -n "$NS" --type merge \
+  -p "{\"spec\":{\"strategy\":{\"dockerStrategy\":{\"buildArgs\":[{\"name\":\"BASE_IMAGE\",\"value\":\"$BASE_IMAGE\"}]}}}}"
+oc start-build custom-workbench -n "$NS" --from-dir=. --follow
