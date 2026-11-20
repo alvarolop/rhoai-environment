@@ -1,15 +1,15 @@
 apiVersion: image.openshift.io/v1
 kind: ImageStream
 metadata:
-  name: custom-workbench
+  name: custom-training-workbench
   namespace: redhat-ods-applications
   labels:
     app.kubernetes.io/created-by: byon
     opendatahub.io/dashboard: "true"
     opendatahub.io/notebook-image: "true"
   annotations:
-    opendatahub.io/notebook-image-name: "Jupyter | PyTorch | CUDA | Kubeflow SDK | Python 3.12 (custom)"
-    opendatahub.io/notebook-image-desc: "RHOAI 3.5 PyTorch/CUDA workbench plus Kubeflow SDK, Hugging Face stack, XGBoost, LightGBM and Seaborn."
+    opendatahub.io/notebook-image-name: "CUSTOM | Training Workbench | PyTorch CUDA + Kubeflow SDK + HF + XGBoost | Py3.12"
+    opendatahub.io/notebook-image-desc: "CUSTOM image for training demos on RHOAI 3.5: PyTorch/CUDA base plus Kubeflow SDK (TrainJob), Hugging Face fine-tuning stack (transformers, peft, trl), XGBoost, LightGBM and Seaborn."
 spec:
   lookupPolicy:
     local: true

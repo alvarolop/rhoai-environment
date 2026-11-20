@@ -1,7 +1,7 @@
 apiVersion: build.openshift.io/v1
 kind: BuildConfig
 metadata:
-  name: custom-workbench
+  name: custom-training-workbench
   namespace: redhat-ods-applications
 spec:
   # Binary build: build.sh uploads this directory with `oc start-build --from-dir`.
@@ -15,7 +15,7 @@ spec:
   output:
     to:
       kind: ImageStreamTag
-      name: custom-workbench:3.5
+      name: custom-training-workbench:3.5
   resources:
     requests:
       cpu: "1"

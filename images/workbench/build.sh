@@ -16,6 +16,6 @@ echo "Base image: $BASE_IMAGE"
 
 oc apply -k .
 # Binary builds ignore `oc start-build --build-arg`, so the digest is set on the BuildConfig itself.
-oc patch buildconfig custom-workbench -n "$NS" --type merge \
+oc patch buildconfig custom-training-workbench -n "$NS" --type merge \
   -p "{\"spec\":{\"strategy\":{\"dockerStrategy\":{\"buildArgs\":[{\"name\":\"BASE_IMAGE\",\"value\":\"$BASE_IMAGE\"}]}}}}"
-oc start-build custom-workbench -n "$NS" --from-dir=. --follow
+oc start-build custom-training-workbench -n "$NS" --from-dir=. --follow
