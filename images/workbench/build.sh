@@ -24,8 +24,17 @@ oc apply -k .
 oc patch buildconfig "$NAME" -n "$NS" --type merge \
   -p "{\"spec\":{\"strategy\":{\"dockerStrategy\":{\"buildArgs\":[{\"name\":\"BASE_IMAGE\",\"value\":\"$BASE_IMAGE\"}]}}}}"
 
+# `oc start-build --from-dir` prints one "." per progress tick; keep them all on the same line.
+join_dots() {
+  awk 'BEGIN { open = 0 }
+       /^\.+$/ { printf "%s", $0; fflush(); open = 1; next }
+       { if (open) { printf "\n"; open = 0 } print; fflush() }
+       END { if (open) printf "\n" }'
+}
+
 echo "📤 [3/5] Uploading sources and starting the build"
-BUILD=$(oc start-build "$NAME" -n "$NS" --from-dir=. -o name)
+BUILD=$(oc start-build "$NAME" -n "$NS" --from-dir=. -o name 2> >(join_dots >&2))
+sleep 0.3   # let the stderr filter flush before the next message
 echo "🏗️  [4/5] $BUILD started (follow it later with: oc logs -f $BUILD -n $NS)"
 
 # Heartbeat: the base image pull and the pip install can be silent for minutes.
