@@ -9,7 +9,7 @@ metadata:
     opendatahub.io/notebook-image: "true"
   annotations:
     opendatahub.io/notebook-image-name: "Jupyter | PyTorch | CUDA | Kubeflow SDK | Python 3.12 (custom)"
-    opendatahub.io/notebook-image-desc: "RHOAI 3.5 PyTorch/CUDA workbench plus Kubeflow SDK (TrainerClient), XGBoost and Seaborn."
+    opendatahub.io/notebook-image-desc: "RHOAI 3.5 PyTorch/CUDA workbench plus Kubeflow SDK, Hugging Face stack, XGBoost, LightGBM and Seaborn."
 spec:
   lookupPolicy:
     local: true
@@ -19,7 +19,7 @@ spec:
       annotations:
         opendatahub.io/workbench-image-recommended: "true"
         opendatahub.io/notebook-software: '[{"name":"CUDA","version":"13.0"},{"name":"Python","version":"v3.12"},{"name":"PyTorch","version":"2.11"}]'
-        opendatahub.io/notebook-python-dependencies: '[{"name":"JupyterLab","version":"4.6"},{"name":"PyTorch","version":"2.11"},{"name":"Kubeflow SDK","version":"0.3"},{"name":"Kfp","version":"2.17"},{"name":"MLflow","version":"3.15"},{"name":"Scikit-learn","version":"1.9"},{"name":"XGBoost","version":"3.3"},{"name":"Seaborn","version":"0.13"},{"name":"Plotly","version":"6.9"},{"name":"Matplotlib","version":"3.11"},{"name":"Pandas","version":"2.3"},{"name":"Numpy","version":"2.5"}]'
+        opendatahub.io/notebook-python-dependencies: '[{"name":"JupyterLab","version":"4.6"},{"name":"PyTorch","version":"2.11"},{"name":"Kubeflow SDK","version":"0.3"},{"name":"Kfp","version":"2.17"},{"name":"MLflow","version":"3.15"},{"name":"Scikit-learn","version":"1.9"},{"name":"Transformers","version":"5.14"},{"name":"Datasets","version":"5.2"},{"name":"PEFT","version":"0.20"},{"name":"TRL","version":"1.8"},{"name":"Accelerate","version":"1.15"},{"name":"XGBoost","version":"3.3"},{"name":"LightGBM","version":"4.6"},{"name":"Seaborn","version":"0.13"},{"name":"Plotly","version":"6.9"},{"name":"Matplotlib","version":"3.11"},{"name":"Pandas","version":"2.3"},{"name":"Numpy","version":"2.5"}]'
       importPolicy:
         importMode: Legacy
       referencePolicy:

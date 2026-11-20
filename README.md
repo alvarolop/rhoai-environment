@@ -170,9 +170,10 @@ This chart supports multiple storage backends for Data Science Pipelines:
 `odh-workbench-jupyter-pytorch-cuda-py312-rhel9` (ImageStream `pytorch:3.5`, Python 3.12, CUDA 13.0, PyTorch 2.11).
 It replaces the old Python 3.9 / TensorFlow 2.14 image.
 
-**What it adds** (only what the base lacks, see `requirements.txt`): Kubeflow SDK `kubeflow==0.3.0+rhaiv.3`
-(`TrainerClient` for Kubeflow Trainer v2 `TrainJob`), `xgboost==3.3.0` and `seaborn==0.13.2`.
-`kfp`, `mlflow`, `scikit-learn`, `plotly` and `matplotlib` already come with the base and are not reinstalled.
+**What it adds** (only what the base lacks, see `requirements*.txt`): Kubeflow SDK `kubeflow==0.3.0+rhaiv.3`
+(`TrainerClient` for Kubeflow Trainer v2 `TrainJob`), the Hugging Face training stack (`transformers`, `datasets`,
+`accelerate`, `peft`, `trl`), `xgboost`, `lightgbm` and `seaborn`. `kfp`, `mlflow`, `scikit-learn`, `plotly`, `matplotlib` and
+`torch` already come with the base and are never changed (pip runs against constraints generated from the base).
 The legacy `kubeflow-training` (Training Operator v1) is removed because it clashes with `kubeflow` on `kubeflow/__init__.py`.
 Nothing is downloaded at runtime, and directories are group-0 writable (`fix-permissions`) for the arbitrary OpenShift UID.
 
@@ -186,7 +187,7 @@ The script reads the base digest from the cluster ImageStream, applies the `Imag
 (`oc apply -k`) and runs a binary build that pushes to `custom-workbench:3.5` in `redhat-ods-applications`.
 To change versions, edit `requirements.txt` (and the `opendatahub.io/notebook-python-dependencies` annotation in
 `ImageStream-custom-workbench.yaml`), then run the script again. After an RHOAI upgrade, also update the default
-`BASE_IMAGE` digest in the `Containerfile`. The build pulls from `registry.redhat.io` and `packages.redhat.com`.
+`BASE_IMAGE` digest in the `Containerfile`. The build pulls from `registry.redhat.io` and `packages.redhat.com`, plus PyPI for a few pure-python packages (build time only).
 
 **Use it**: in the dashboard, *Create workbench* > *Image selection* > "Jupyter | PyTorch | CUDA | Kubeflow SDK | Python 3.12 (custom)".
 Check it with `oc get imagestream custom-workbench -n redhat-ods-applications`. To use it from this chart, set

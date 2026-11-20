@@ -1,8 +1,6 @@
-# Only what the base (RHOAI 3.5 pytorch:3.5) does not ship. Versions come from the Red Hat index
-# already configured in the base (packages.redhat.com .../rhoai/3.5/cuda13.0-ubi9/simple).
-# Already in the base, so NOT listed: kfp, mlflow, scikit-learn, plotly, matplotlib, kubernetes, pydantic.
-kubeflow==0.3.0+rhaiv.3          # Kubeflow SDK: TrainerClient / TrainJob (Trainer v2)
-kubeflow-trainer-api==2.1.0      # pinned dependency of kubeflow
-kubeflow-katib-api==0.19.0       # pinned dependency of kubeflow
-xgboost==3.3.0
-seaborn==0.13.2
+# Step 1: Kubeflow SDK (Trainer v2). Installed with --no-deps because `kubeflow` pins pydantic==2.12.5
+# and the base ships a newer one; its other runtime deps (kubernetes, ...) are already in the base.
+# Versions come from the Red Hat index configured in the base (packages.redhat.com .../rhoai/3.5/cuda13.0-ubi9).
+kubeflow==0.3.0+rhaiv.3
+kubeflow-trainer-api==2.1.0
+kubeflow-katib-api==0.19.0

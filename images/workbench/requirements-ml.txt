@@ -1,0 +1,16 @@
+# Step 2: training stack + predictive ML + viz. Resolved by pip against a constraints file generated from
+# the base (so torch, numpy, pydantic, ... are never changed). Already in the base, NOT listed:
+# kfp, mlflow, scikit-learn, plotly, matplotlib, pandas, kubernetes, torch.
+# Hugging Face stack (versions verified to resolve together against the base):
+transformers==5.14.1
+huggingface_hub==1.33.0
+tokenizers==0.22.2
+datasets==5.2.0
+multiprocess==0.70.16     # only on PyPI; datasets needs it, newer ones need a newer dill than the base
+accelerate==1.15.0
+peft==0.20.0
+trl==1.8.0
+# Predictive ML / viz
+xgboost==3.3.0
+lightgbm==4.6.0
+seaborn==0.13.2
