@@ -1,0 +1,24 @@
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: custom-workbench
+  namespace: redhat-ods-applications
+spec:
+  # Binary build: build.sh uploads this directory with `oc start-build --from-dir`.
+  source:
+    type: Binary
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: Containerfile
+      noCache: false
+  output:
+    to:
+      kind: ImageStreamTag
+      name: custom-workbench:3.5
+  resources:
+    requests:
+      cpu: "1"
+      memory: 2Gi
+    limits:
+      memory: 6Gi

@@ -1,0 +1,27 @@
+# Custom RHOAI 3.5 workbench: Jupyter | PyTorch | CUDA | Python 3.12 + Kubeflow SDK (Trainer v2),
+# xgboost and seaborn. Everything else (kfp, mlflow, scikit-learn, plotly, ...) comes from the base.
+#
+# The base is pinned by digest. build.sh reads the current digest of the `pytorch:3.5` tag from the
+# cluster ImageStream and passes it as BASE_IMAGE; the default below is the value last used.
+ARG BASE_IMAGE=registry.redhat.io/rhoai/odh-workbench-jupyter-pytorch-cuda-py312-rhel9@sha256:8e2b8329dc2477d3cca99a47e556e138fd5adea57e0a1fe465b7b8d7a2c205fb
+FROM ${BASE_IMAGE}
+
+COPY requirements.txt /tmp/requirements.txt
+
+# The base ships kubeflow-training (Training Operator v1 SDK). It owns kubeflow/__init__.py, which the
+# new `kubeflow` SDK also ships, so it is removed first to avoid a shared-file clash. Nothing in the
+# base depends on it. Packages are installed with --no-deps (all runtime deps are already in the base,
+# and `kubeflow` pins pydantic==2.12.5 while the base has a newer one); the smoke test below fails the
+# build if anything is missing. Then the base's group-0 permissions are restored (arbitrary UID).
+RUN pip freeze --all | sort > /tmp/before.txt \
+ && pip uninstall -y kubeflow-training \
+ && pip install --no-deps --no-cache-dir -r /tmp/requirements.txt \
+ && python -c "\
+from kubeflow.trainer import TrainerClient, CustomTrainer; \
+from kubeflow.common.types import KubernetesBackendConfig; \
+import xgboost, seaborn, plotly, sklearn, mlflow, kfp, torch; \
+print('smoke OK', xgboost.__version__, seaborn.__version__)" \
+ && pip freeze --all | sort > /tmp/after.txt \
+ && echo '--- package diff vs base ---' && (diff /tmp/before.txt /tmp/after.txt || true) \
+ && rm -f /tmp/before.txt /tmp/after.txt /tmp/requirements.txt \
+ && fix-permissions /opt/app-root -P

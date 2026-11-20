@@ -1,0 +1,5 @@
+ImageStream-*.yaml
+BuildConfig-*.yaml
+kustomization.yaml
+build.sh
+README.md
