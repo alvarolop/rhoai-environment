@@ -21,9 +21,6 @@ metadata:
     app: {{ .name }}
     opendatahub.io/dashboard: "true"
     opendatahub.io/odh-managed: "true"
-    {{- if $.Values.distributedWorkloads.enabled }}
-    kueue.x-k8s.io/queue-name: {{ $.Values.kueue.localQueueName | quote }}
-    {{- end }}
 spec:
   template:
     spec:

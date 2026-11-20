@@ -80,19 +80,6 @@ workbenches:
 #         memory: 6Gi
 #         nvidiaGpu: '1'
 
-# -- Distributed workloads configuration for running training jobs across multiple nodes
-distributedWorkloads:
-  # -- Enable or disable distributed workloads support
-  enabled: true
-
-# -- Kueue configuration for job queueing and resource management
-# **Important:** Queue names must match those defined in rhoai-installation-chart
-kueue:
-  # -- Name of the local queue within the namespace
-  localQueueName: default
-  # -- Name of the cluster-wide queue
-  clusterQueueName: cluster-queue
-
 # -- Model tuning/fine-tuning configuration
 modelTunning:
   # -- Enable or disable model tuning capabilities

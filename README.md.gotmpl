@@ -15,8 +15,6 @@ This Helm chart deploys a complete Red Hat OpenShift AI (RHOAI) Data Science env
 - **Data Science Project** (namespace and configuration)
 - **Data Science Pipelines (DSPA)** with configurable storage backends (MinIO, ODF, AWS S3)
 - **Workbenches** (Jupyter-compatible notebook environments)
-- **Distributed Workloads** support for multi-node training
-- **Kueue Integration** for job queueing and resource management
 - **Model Tuning** capabilities (optional)
 
 ## Prerequisites
@@ -134,20 +132,12 @@ This chart supports multiple storage backends for Data Science Pipelines:
 | **ODF** | Production on OpenShift | OpenShift Data Foundation S3 |
 | **AWS S3** | Cloud deployments | Amazon S3 service |
 
-## Distributed Workloads
-
-When `distributedWorkloads.enabled: true`, ensure your cluster has:
-- Kueue operator installed
-- Matching cluster queue configured
-- Appropriate resource quotas set
-
 ## Notes
 
 - The `dataScienceProjectNamespace` value determines where all resources are created
 - Workbenches can be configured with different hardware profiles (CPU/GPU)
 - Multiple workbenches can be defined in a single deployment
 - To skip pipeline installation, omit the entire `pipelines` section from your values
-- Queue names in `kueue` section must match your cluster-wide Kueue configuration
 
 ## Troubleshooting
 

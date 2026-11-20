@@ -2,7 +2,7 @@
 
 ![Version: 0.1.0](https://img.shields.io/badge/Version-0.1.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.16.0](https://img.shields.io/badge/AppVersion-1.16.0-informational?style=flat-square)
 
-Deploy complete Red Hat OpenShift AI Data Science environments with workbenches, pipelines, and distributed workloads support
+Deploy complete Red Hat OpenShift AI Data Science environments with workbenches, and pipelines
 
 **Homepage:** <https://github.com/yourusername/rhoai-environment-chart>
 
@@ -13,8 +13,6 @@ This Helm chart deploys a complete Red Hat OpenShift AI (RHOAI) Data Science env
 - **Data Science Project** (namespace and configuration)
 - **Data Science Pipelines (DSPA)** with configurable storage backends (MinIO, ODF, AWS S3)
 - **Workbenches** (Jupyter-compatible notebook environments)
-- **Distributed Workloads** support for multi-node training
-- **Kueue Integration** for job queueing and resource management
 - **Model Tuning** capabilities (optional)
 
 ## Prerequisites
@@ -130,11 +128,6 @@ pipelines:
 |-----|------|---------|-------------|
 | dataScienceProjectDisplayName | string | `"RHOAI - Playground"` | Display name for the Data Science Project |
 | dataScienceProjectNamespace | string | `"rhoai-playground"` | Namespace where the Data Science Project will be created |
-| distributedWorkloads | object | `{"enabled":true}` | Distributed workloads configuration for running training jobs across multiple nodes |
-| distributedWorkloads.enabled | bool | `true` | Enable or disable distributed workloads support |
-| kueue | object | `{"clusterQueueName":"cluster-queue","localQueueName":"default"}` | Kueue configuration for job queueing and resource management **Important:** Queue names must match those defined in rhoai-installation-chart |
-| kueue.clusterQueueName | string | `"cluster-queue"` | Name of the cluster-wide queue |
-| kueue.localQueueName | string | `"default"` | Name of the local queue within the namespace |
 | modelTunning | object | `{"enabled":false}` | Model tuning/fine-tuning configuration |
 | modelTunning.enabled | bool | `false` | Enable or disable model tuning capabilities |
 | pipelines | object | See values below | Data Science Pipelines (DSPA) configuration. Omit this entire section to skip DSPA and pipeline storage setup. |
@@ -171,20 +164,12 @@ This chart supports multiple storage backends for Data Science Pipelines:
 | **ODF** | Production on OpenShift | OpenShift Data Foundation S3 |
 | **AWS S3** | Cloud deployments | Amazon S3 service |
 
-## Distributed Workloads
-
-When `distributedWorkloads.enabled: true`, ensure your cluster has:
-- Kueue operator installed
-- Matching cluster queue configured
-- Appropriate resource quotas set
-
 ## Notes
 
 - The `dataScienceProjectNamespace` value determines where all resources are created
 - Workbenches can be configured with different hardware profiles (CPU/GPU)
 - Multiple workbenches can be defined in a single deployment
 - To skip pipeline installation, omit the entire `pipelines` section from your values
-- Queue names in `kueue` section must match your cluster-wide Kueue configuration
 
 ## Troubleshooting
 
