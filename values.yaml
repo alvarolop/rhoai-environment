@@ -38,7 +38,7 @@ workbenches:
     # -- Hardware profile configuration
     hardwareProfile:
       # -- Name of the hardware profile to use
-      name: cpu-profile
+      name: default-profile
       # -- Namespace where the hardware profile is defined
       namespace: redhat-ods-applications
     # -- Description of the workbench shown in the UI

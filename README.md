@@ -138,11 +138,11 @@ pipelines:
 | pipelines.storageBackend | string | `"minio"` | Storage backend type for pipelines. Options: `minio`, `odf`, `aws` |
 | pipelines.type | string | `"s3"` | Storage type (currently only s3-compatible is supported) |
 | workbenches | list | See example values below | List of workbench configurations to deploy. Each workbench creates a Jupyter-compatible notebook environment. |
-| workbenches[0] | object | `{"description":"This is an example Workbench using the PyTorch Image","displayName":"Notebook","hardwareProfile":{"name":"cpu-profile","namespace":"redhat-ods-applications"},"image":"pytorch:2025.2","name":"notebook","resources":{"limits":{"cpu":"3","memory":"10Gi"},"requests":{"cpu":"1","memory":"6Gi"}},"storage":"5Gi"}` | Unique name for the workbench (used in resource names) |
+| workbenches[0] | object | `{"description":"This is an example Workbench using the PyTorch Image","displayName":"Notebook","hardwareProfile":{"name":"default-profile","namespace":"redhat-ods-applications"},"image":"pytorch:2025.2","name":"notebook","resources":{"limits":{"cpu":"3","memory":"10Gi"},"requests":{"cpu":"1","memory":"6Gi"}},"storage":"5Gi"}` | Unique name for the workbench (used in resource names) |
 | workbenches[0].description | string | `"This is an example Workbench using the PyTorch Image"` | Description of the workbench shown in the UI |
 | workbenches[0].displayName | string | `"Notebook"` | Display name shown in the RHOAI UI |
-| workbenches[0].hardwareProfile | object | `{"name":"cpu-profile","namespace":"redhat-ods-applications"}` | Hardware profile configuration |
-| workbenches[0].hardwareProfile.name | string | `"cpu-profile"` | Name of the hardware profile to use |
+| workbenches[0].hardwareProfile | object | `{"name":"default-profile","namespace":"redhat-ods-applications"}` | Hardware profile configuration |
+| workbenches[0].hardwareProfile.name | string | `"default-profile"` | Name of the hardware profile to use |
 | workbenches[0].hardwareProfile.namespace | string | `"redhat-ods-applications"` | Namespace where the hardware profile is defined |
 | workbenches[0].image | string | `"pytorch:2025.2"` | Container image to use for the workbench (e.g., pytorch:2025.2, tensorflow:latest) |
 | workbenches[0].resources | object | `{"limits":{"cpu":"3","memory":"10Gi"},"requests":{"cpu":"1","memory":"6Gi"}}` | Resource limits and requests for the workbench pod |
