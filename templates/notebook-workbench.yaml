@@ -13,6 +13,9 @@ metadata:
     opendatahub.io/hardware-profile-name: {{ .hardwareProfile.name | quote }}
     opendatahub.io/hardware-profile-namespace: {{ .hardwareProfile.namespace | quote }}
     openshift.io/description: {{ .description | quote }}
+    {{- with .mlflowInstance }}
+    opendatahub.io/mlflow-instance: {{ . | quote }}
+    {{- end }}
     openshift.io/display-name: {{ .displayName | default .name }}
     argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
   name: {{ .name }}

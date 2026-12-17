@@ -46,6 +46,8 @@ workbenches:
       namespace: redhat-ods-applications
     # -- Description of the workbench shown in the UI
     description: This is an example Workbench using the PyTorch Image
+    # -- MLflow instance to connect the workbench to (the webhook injects the MLFLOW_* variables). Empty: no MLflow
+    mlflowInstance: mlflow
     # -- Storage size for the workbench persistent volume
     storage: 5Gi
     # -- Resource limits and requests for the workbench pod. Keep them inside the hardware profile, or the dashboard flags
