@@ -48,20 +48,21 @@ workbenches:
     description: This is an example Workbench using the PyTorch Image
     # -- Storage size for the workbench persistent volume
     storage: 5Gi
-    # -- Resource limits and requests for the workbench pod
+    # -- Resource limits and requests for the workbench pod. Keep them inside the hardware profile, or the dashboard flags
+    # them as errors (default-profile: 1-4 CPUs, 2-8 GiB)
     resources:
       # -- Resource limits
       limits:
         # -- CPU limit
         cpu: '3'
         # -- Memory limit
-        memory: 10Gi
+        memory: 8Gi
       # -- Resource requests
       requests:
         # -- CPU request
-        cpu: '100m'
+        cpu: '1'
         # -- Memory request
-        memory: 512Mi
+        memory: 2Gi
 
 # Example GPU-enabled workbench configuration:
 # workbenches:
