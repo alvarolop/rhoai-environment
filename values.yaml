@@ -33,8 +33,11 @@ workbenches:
   - name: notebook
     # -- Display name shown in the RHOAI UI
     displayName: Notebook
-    # -- Container image to use for the workbench (e.g., pytorch:2025.2, tensorflow:latest)
-    image: pytorch:3.5
+    # -- Container image to use for the workbench: <ImageStream>:<tag> in redhat-ods-applications (RHOAI 3.6: pytorch:3.6)
+    image: pytorch:3.6
+    # -- Build commit of that tag (annotation opendatahub.io/notebook-build-commit of the ImageStream tag), so the dashboard
+    # matches the selection to the image
+    lastImageVersionGitCommit: 473b65d
     # -- Hardware profile configuration
     hardwareProfile:
       # -- Name of the hardware profile to use
